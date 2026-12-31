@@ -1,5 +1,9 @@
+from pharma_qc_agent.application.agent.security import (
+    detectar_prompt_injection,
+    enmascarar_pii,
+)
 from pharma_qc_agent.domain.models import normalizar_estado
-from pharma_qc_agent.application.agent.security import detectar_prompt_injection, enmascarar_pii
+
 
 def test_normalizar_estado():
     assert normalizar_estado("C") == "CUARENTENA"

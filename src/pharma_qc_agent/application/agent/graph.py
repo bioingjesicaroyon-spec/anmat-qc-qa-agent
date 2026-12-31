@@ -1,14 +1,20 @@
-from typing import TypedDict, Optional
-from langgraph.graph import StateGraph, END
+from typing import TypedDict
+
 from langgraph.checkpoint.sqlite import SqliteSaver
-from pharma_qc_agent.application.agent.security import detectar_prompt_injection, enmascarar_pii
+from langgraph.graph import END, StateGraph
+
+from pharma_qc_agent.application.agent.security import (
+    detectar_prompt_injection,
+    enmascarar_pii,
+)
+
 
 class AgentState(TypedDict):
     pregunta: str
     pregunta_saneada: str
     bloqueada: bool
     ruta: str
-    pendiente_aprobacion: Optional[dict]
+    pendiente_aprobacion: dict | None
     aprobado_humano: bool
     respuesta: str
 

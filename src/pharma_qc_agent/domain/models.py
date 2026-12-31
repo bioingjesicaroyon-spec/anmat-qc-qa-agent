@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Optional
 
 ESTADOS_VALIDOS = {
     "APTO",
@@ -22,11 +21,11 @@ class RegistroDroga:
     codigo_etiqueta: str
     sa: str
     producto: str
-    lote: Optional[str]
+    lote: str | None
     estado: str
     stock_actual: float
-    fecha_vencimiento_lote: Optional[str]
-    fecha_vencimiento_sa: Optional[str]
+    fecha_vencimiento_lote: str | None
+    fecha_vencimiento_sa: str | None
     proveedor: str
 
 @dataclass(frozen=True)

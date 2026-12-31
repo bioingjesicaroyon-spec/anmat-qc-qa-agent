@@ -1,5 +1,6 @@
-from mcp.server.fastmcp import FastMCP
 import sqlite3
+
+from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("anmat-qc-qa-mcp")
 

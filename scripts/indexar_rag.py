@@ -1,7 +1,9 @@
 import pickle
 from pathlib import Path
+
 from pypdf import PdfReader
 from rank_bm25 import BM25Okapi
+
 
 def extraer_paginas(pdf_path: str) -> list[dict]:
     reader = PdfReader(pdf_path)
