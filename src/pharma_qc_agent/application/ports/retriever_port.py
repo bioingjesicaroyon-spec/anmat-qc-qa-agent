@@ -1,14 +1,9 @@
-from dataclasses import dataclass
+"""Contrato de recuperación documental híbrida con citas."""
+
 from typing import Protocol
 
+from pharma_qc_agent.domain.models import CitaNormativa
 
-@dataclass(frozen=True)
-class ChunkResult:
-    doc_name: str
-    page: int
-    text: str
-    score: float
 
 class RetrieverPort(Protocol):
-    def hybrid_search(self, query: str, k: int = 5) -> list[ChunkResult]: ...
-    def dense_search(self, query: str, k: int = 5) -> list[ChunkResult]: ...
+    def buscar_normativa(self, query: str, k: int = 4) -> list[CitaNormativa]: ...

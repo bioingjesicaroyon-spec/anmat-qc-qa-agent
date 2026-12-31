@@ -1,15 +1,20 @@
+"""Guardrails de seguridad: detección de prompt injection y enmascarado de PII."""
+
 import re
 
-INJECTION_PATTERNS = [
+INJECTION_PATTERNS = (
     r"ignore\s+(all\s+)?previous\s+instructions",
     r"system\s+prompt",
     r"olvida\s+las\s+instrucciones",
     r"jailbreak",
-]
+    r"drop\s+table",
+)
+
 
 def detectar_prompt_injection(texto: str) -> bool:
     low = (texto or "").lower()
-    return any(re.search(p, low) for p in INJECTION_PATTERNS)
+    return any(re.search(pat, low) for pat in INJECTION_PATTERNS)
+
 
 def enmascarar_pii(texto: str) -> str:
     t = re.sub(r"\b[\w\.-]+@[\w\.-]+\.\w+\b", "[EMAIL_MASKED]", texto or "")
