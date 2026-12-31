@@ -8,12 +8,12 @@ MAPA_ESTADO = {
     "CUARENTENA MUEST.": "CUARENTENA MUESTREADO",
 }
 
+
 def main(xlsx_path: str = "data/RELEVAMIENTO DROGAS.xlsx", db_path: str = "data/relevamiento.db"):
     df = pd.read_excel(xlsx_path, sheet_name="Hoja1")
     df.columns = [str(c).strip() for c in df.columns]
     df["ESTADO_NORM"] = (
-        df["ESTADO_SOLICITUD_ANALISIS"]
-        .astype(str).str.strip().str.upper().replace(MAPA_ESTADO)
+        df["ESTADO_SOLICITUD_ANALISIS"].astype(str).str.strip().str.upper().replace(MAPA_ESTADO)
     )
     for col in ["FECHA VENCIMIENTO SA", "FECHA VENCIMIENTO LOTE"]:
         if col in df.columns:
@@ -33,6 +33,7 @@ def main(xlsx_path: str = "data/RELEVAMIENTO DROGAS.xlsx", db_path: str = "data/
             )
         """)
     print(f"OK: {len(df)} filas cargadas en {db_path}")
+
 
 if __name__ == "__main__":
     main()
