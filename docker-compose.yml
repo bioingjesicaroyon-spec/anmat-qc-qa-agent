@@ -1,9 +1,23 @@
 services:
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: anmat-qc-qa-api
     ports:
       - "8000:8000"
     env_file:
       - .env
+    environment:
+      - PYTHONPATH=/app/src
+      - SQLITE_PATH=/app/data/relevamiento.db
+      - CHECKPOINT_DB=/app/data/checkpoints.sqlite
+      - RAG_INDEX_DIR=/app/data/indices
     volumes:
       - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
