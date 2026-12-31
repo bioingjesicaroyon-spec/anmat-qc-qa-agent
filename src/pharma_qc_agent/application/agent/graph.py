@@ -41,7 +41,10 @@ def guardrail_node(state: AgentState) -> AgentState:
 
 def router_node(state: AgentState) -> AgentState:
     q = state["pregunta_saneada"].lower()
-    if any(k in q for k in ("registrar sa", "actualizar sa", "solicitud de analisis", "solicitud de análisis")):
+    if any(
+        k in q
+        for k in ("registrar sa", "actualizar sa", "solicitud de analisis", "solicitud de análisis")
+    ):
         ruta = "hitl_escritura"
     elif any(k in q for k in ("stock", "lote", "vencimiento", "cuarentena", "sa ")):
         ruta = "deposito"
@@ -61,8 +64,7 @@ def deposito_node(state: AgentState, repo: SQLiteRepositoryAdapter) -> AgentStat
         return {**state, "respuesta": "[deposito] Sin coincidencias en relevamiento_drogas."}
 
     resumen = "; ".join(
-        f"{r.producto} (SA={r.sa}, estado={r.estado}, stock={r.stock_actual})"
-        for r in registros
+        f"{r.producto} (SA={r.sa}, estado={r.estado}, stock={r.stock_actual})" for r in registros
     )
     return {**state, "respuesta": f"[deposito] {resumen}"}
 
@@ -73,7 +75,10 @@ def normativa_node(state: AgentState, rag: HybridRAGAdapter) -> AgentState:
         return {
             **state,
             "citas": [],
-            "respuesta": "[normativa] Índice RAG no disponible aún; ejecutá scripts/indexar_rag.py.",
+            "respuesta": (
+                "[normativa] Índice RAG no disponible aún; "
+                "ejecutá scripts/indexar_rag.py."
+            ),
         }
     etiquetas = [c.formato_cita() for c in citas]
     excerpt_text = citas[0].excerpt[:180]

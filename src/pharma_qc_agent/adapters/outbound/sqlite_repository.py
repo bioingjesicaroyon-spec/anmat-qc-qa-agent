@@ -53,7 +53,10 @@ class SQLiteRepositoryAdapter:
             return []
         with self._connect() as conn:
             rows = conn.execute(
-                'SELECT * FROM relevamiento_drogas WHERE UPPER(TRIM(CAST("SA" AS TEXT))) = ? LIMIT ?',
+                (
+                    'SELECT * FROM relevamiento_drogas '
+                    'WHERE UPPER(TRIM(CAST("SA" AS TEXT))) = ? LIMIT ?'
+                ),
                 (sa.strip().upper(), limit),
             ).fetchall()
         return [self._row_to_registro(r) for r in rows]
